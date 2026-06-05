@@ -1,0 +1,168 @@
+[
+  {
+    "name": "Google",
+    "domain": "google.com",
+    "website": "https://careers.google.com",
+    "industry": "Technology",
+    "size": "10000+",
+    "headquarters": "Mountain View, CA",
+    "verified": true,
+    "isHiring": true,
+    "description": "Products across AI, cloud, and distributed systems.",
+    "jobs": [
+      {
+        "role": "Software Engineer",
+        "salary": "INR 18 LPA",
+        "description": "Build backend services for scalable cloud infrastructure.",
+        "deadlineInDays": 21,
+        "location": "Bengaluru, India",
+        "type": "Full-time",
+        "status": "Live",
+        "skills": ["Node.js", "System Design", "DSA"],
+        "eligibility": "CSE/ISE with 7.0+ CGPA"
+      },
+      {
+        "role": "Associate Product Analyst",
+        "salary": "INR 14 LPA",
+        "description": "Work with product and data teams on experiment analysis.",
+        "deadlineInDays": 16,
+        "location": "Hyderabad, India",
+        "type": "Full-time",
+        "status": "Live",
+        "skills": ["SQL", "Experimentation", "Analytics"],
+        "eligibility": "Any branch with analytics projects"
+      }
+    ]
+  },
+  {
+    "name": "Microsoft",
+    "domain": "microsoft.com",
+    "website": "https://careers.microsoft.com",
+    "industry": "Technology",
+    "size": "10000+",
+    "headquarters": "Redmond, WA",
+    "verified": true,
+    "isHiring": true,
+    "description": "Cloud, developer tools, and enterprise software.",
+    "jobs": [
+      {
+        "role": "Full Stack Developer",
+        "salary": "INR 22 LPA",
+        "description": "Ship full-stack features for Azure and productivity tools.",
+        "deadlineInDays": 18,
+        "location": "Hyderabad, India",
+        "type": "Full-time",
+        "status": "Live",
+        "skills": ["React", "Node.js", "Azure"],
+        "eligibility": "Any branch with web development projects"
+      }
+    ]
+  },
+  {
+    "name": "Amazon",
+    "domain": "amazon.com",
+    "website": "https://www.amazon.jobs",
+    "industry": "E-commerce & Cloud",
+    "size": "10000+",
+    "headquarters": "Seattle, WA",
+    "verified": true,
+    "isHiring": true,
+    "description": "Consumer products and large scale cloud systems.",
+    "jobs": [
+      {
+        "role": "SDE Intern",
+        "salary": "INR 85000/month",
+        "description": "Build features for customer-facing products and services.",
+        "deadlineInDays": 14,
+        "location": "Mumbai, India",
+        "type": "Internship",
+        "status": "Live",
+        "skills": ["Java", "Problem Solving", "APIs"],
+        "eligibility": "3rd year students with 7.5+ CGPA"
+      },
+      {
+        "role": "Operations Analyst",
+        "salary": "INR 10 LPA",
+        "description": "Drive process optimization through data-backed insights.",
+        "deadlineInDays": 12,
+        "location": "Chennai, India",
+        "type": "Full-time",
+        "status": "Live",
+        "skills": ["SQL", "Excel", "Operations"],
+        "eligibility": "All branches"
+      }
+    ]
+  },
+  {
+    "name": "IBM",
+    "domain": "ibm.com",
+    "website": "https://www.ibm.com/careers",
+    "industry": "Technology Consulting",
+    "size": "10000+",
+    "headquarters": "Armonk, NY",
+    "verified": true,
+    "isHiring": true,
+    "description": "Enterprise AI and consulting products.",
+    "jobs": [
+      {
+        "role": "SDE",
+        "salary": "INR 20 LPA",
+        "description": "Build platform services with Java and microservices.",
+        "deadlineInDays": 20,
+        "location": "Bengaluru, India",
+        "type": "Full-time",
+        "status": "Live",
+        "skills": ["Java", "Microservices", "Kubernetes"],
+        "eligibility": "CSE with 7.0+ CGPA"
+      }
+    ]
+  },
+  {
+    "name": "Adobe",
+    "domain": "adobe.com",
+    "website": "https://careers.adobe.com",
+    "industry": "Creative Software",
+    "size": "10000+",
+    "headquarters": "San Jose, CA",
+    "verified": true,
+    "isHiring": true,
+    "description": "Creative tooling and digital experience platforms.",
+    "jobs": [
+      {
+        "role": "Frontend Engineer",
+        "salary": "INR 24 LPA",
+        "description": "Design polished web interfaces with performance at scale.",
+        "deadlineInDays": 19,
+        "location": "Noida, India",
+        "type": "Full-time",
+        "status": "Live",
+        "skills": ["React", "TypeScript", "Performance"],
+        "eligibility": "CSE/ISE"
+      }
+    ]
+  },
+  {
+    "name": "Infosys",
+    "domain": "infosys.com",
+    "website": "https://www.infosys.com/careers",
+    "industry": "IT Services",
+    "size": "10000+",
+    "headquarters": "Bengaluru, India",
+    "verified": true,
+    "isHiring": true,
+    "description": "Digital transformation and consulting for global clients.",
+    "jobs": [
+      {
+        "role": "Systems Engineer",
+        "salary": "INR 4.5 LPA",
+        "description": "Developer program focused on Java and cloud foundations.",
+        "deadlineInDays": 10,
+        "location": "Pune, India",
+        "type": "Full-time",
+        "status": "Live",
+        "skills": ["Java", "SQL", "Cloud Basics"],
+        "eligibility": "All branches"
+      }
+    ]
+  }
+]
