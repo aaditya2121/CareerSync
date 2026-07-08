@@ -1,12 +1,14 @@
-﻿import { useState } from 'react';
+import { useState } from 'react';
 import { Link, useLocation, useNavigate } from 'react-router-dom';
 import { motion } from 'framer-motion';
-import { ArrowRight, CheckCircle2, Shield, Sparkles } from 'lucide-react';
+import { ArrowRight, CheckCircle2, Eye, EyeOff, Shield, Sparkles } from 'lucide-react';
 import toast from 'react-hot-toast';
 import { useAuth } from '../context/AuthContext';
+import Input from '../components/ui/Input';
 
 const Login = () => {
   const [form, setForm] = useState({ email: '', password: '' });
+  const [showPassword, setShowPassword] = useState(false);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState('');
   const { login } = useAuth();
@@ -28,7 +30,7 @@ const Login = () => {
 
     try {
       const user = await login(form.email, form.password);
-      toast.success(`Welcome back, ${user.name}`);
+      toast.success('Welcome back, ' + user.name);
       navigate(from || (user.role === 'admin' ? '/admin' : '/dashboard'), { replace: true });
     } catch (err) {
       setError(err.response?.data?.message || 'Unable to sign in.');
@@ -84,32 +86,36 @@ const Login = () => {
           {error ? <p className="mt-5 rounded-xl bg-rose-500/10 px-3 py-2 text-sm text-rose-500">{error}</p> : null}
 
           <form onSubmit={onSubmit} className="mt-8 space-y-5">
-            <div>
-              <label htmlFor="email" className="mb-2 block text-sm font-semibold">
-                Email
-              </label>
-              <input
-                id="email"
-                type="email"
-                value={form.email}
-                onChange={(event) => setForm((prev) => ({ ...prev, email: event.target.value }))}
-                className="h-12 w-full rounded-xl border border-border bg-background px-4 text-sm outline-none transition focus:border-accent"
-                placeholder="you@college.edu"
-              />
-            </div>
+            <Input
+              id="email"
+              type="email"
+              label="Email"
+              value={form.email}
+              onChange={(event) => setForm((prev) => ({ ...prev, email: event.target.value }))}
+              placeholder="you@college.edu"
+              className="h-12"
+            />
 
             <div>
-              <label htmlFor="password" className="mb-2 block text-sm font-semibold">
-                Password
-              </label>
-              <input
-                id="password"
-                type="password"
-                value={form.password}
-                onChange={(event) => setForm((prev) => ({ ...prev, password: event.target.value }))}
-                className="h-12 w-full rounded-xl border border-border bg-background px-4 text-sm outline-none transition focus:border-accent"
-                placeholder="Enter password"
-              />
+              <label htmlFor="password" className="mb-2 block text-sm font-semibold">Password</label>
+              <div className="relative">
+                <input
+                  id="password"
+                  type={showPassword ? 'text' : 'password'}
+                  value={form.password}
+                  onChange={(event) => setForm((prev) => ({ ...prev, password: event.target.value }))}
+                  className="h-12 w-full rounded-xl border border-border bg-background px-4 pr-11 text-sm outline-none transition focus:border-accent focus-visible:ring-2 focus-visible:ring-accent/30"
+                  placeholder="Enter password"
+                />
+                <button
+                  type="button"
+                  onClick={() => setShowPassword((prev) => !prev)}
+                  className="absolute right-3 top-1/2 -translate-y-1/2 text-muted-foreground hover:text-foreground"
+                  aria-label={showPassword ? 'Hide password' : 'Show password'}
+                >
+                  {showPassword ? <EyeOff size={18} /> : <Eye size={18} />}
+                </button>
+              </div>
             </div>
 
             <motion.button
@@ -133,7 +139,7 @@ const Login = () => {
 
           <p className="mt-6 text-center text-sm text-muted-foreground">
             No account?{' '}
-            <Link to="/register" className="font-semibold text-foreground">
+            <Link to="/register" className="font-semibold text-foreground hover:text-accent transition-colors">
               Create one
             </Link>
           </p>

@@ -1,4 +1,4 @@
-﻿import { useEffect, useMemo, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import toast from 'react-hot-toast';
 import api from '../../services/api';
 import Button from '../../components/ui/Button';
@@ -6,6 +6,7 @@ import Input from '../../components/ui/Input';
 import Modal from '../../components/ui/Modal';
 import EmptyState from '../../components/ui/EmptyState';
 import Skeleton from '../../components/ui/Skeleton';
+import CompanyAvatar from '../../components/ui/CompanyAvatar';
 
 const emptyCompany = {
   name: '',
@@ -137,15 +138,8 @@ const ManageCompanies = () => {
             {filtered.map((company) => (
               <article key={company._id} className="rounded-2xl border border-border bg-muted/30 p-4">
                 <div className="flex items-start justify-between gap-3">
-                  <div className="flex items-center gap-3">
-                    <img
-                      src={company.logoUrl || `https://logo.clearbit.com/${company.domain || 'example.com'}`}
-                      alt={`${company.name} logo`}
-                      className="h-10 w-10 rounded-lg border border-border bg-white object-contain p-1"
-                      onError={(event) => {
-                        event.currentTarget.style.display = 'none';
-                      }}
-                    />
+                  <div className="flex items-start gap-3">
+                    <CompanyAvatar companyName={company.name} logoUrl={company.logoUrl} domain={company.domain} size="lg" />
                     <div>
                       <p className="font-semibold">{company.name}</p>
                       <p className="text-xs text-muted-foreground">{company.industry || 'Industry not set'}</p>

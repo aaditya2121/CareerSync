@@ -1,12 +1,13 @@
-﻿import { motion } from 'framer-motion';
+const Skeleton = ({ className = '', variant = 'rectangular' }) => {
+  const base = 'shimmer';
+  const shape =
+    variant === 'circular'
+      ? 'rounded-full'
+      : variant === 'text'
+        ? 'rounded-md h-4'
+        : 'rounded-xl';
 
-const Skeleton = ({ className = '' }) => (
-  <motion.div
-    initial={{ opacity: 0.4 }}
-    animate={{ opacity: [0.4, 0.7, 0.4] }}
-    transition={{ duration: 1.2, repeat: Infinity, ease: 'easeInOut' }}
-    className={`rounded-xl bg-muted ${className}`}
-  />
-);
+  return <div className={`${base} ${shape} ${className}`} />;
+};
 
 export default Skeleton;

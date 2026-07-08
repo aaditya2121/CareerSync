@@ -1,12 +1,15 @@
-﻿import { useEffect, useState } from 'react';
+import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
+import { motion } from 'framer-motion';
 import toast from 'react-hot-toast';
+import { ArrowRight, BarChart3, BriefcaseBusiness, Building2, CheckSquare, RefreshCw, Users } from 'lucide-react';
 import api from '../../services/api';
 import Skeleton from '../../components/ui/Skeleton';
 import StatCard from '../../components/ui/StatCard';
 import Badge from '../../components/ui/Badge';
 import ActivityFeed from '../../components/ui/ActivityFeed';
 import Button from '../../components/ui/Button';
+import DataTable from '../../components/ui/DataTable';
 
 const AdminDashboard = () => {
   const [analytics, setAnalytics] = useState(null);
@@ -84,11 +87,11 @@ const AdminDashboard = () => {
           Array.from({ length: 5 }).map((_, index) => <Skeleton key={index} className="h-32" />)
         ) : (
           <>
-            <StatCard label="Total students" value={analytics.totalStudents} />
-            <StatCard label="Live jobs" value={analytics.totalJobs} />
-            <StatCard label="Applied" value={analytics.applied || 0} />
-            <StatCard label="Interview" value={analytics.interview || 0} />
-            <StatCard label="Selected" value={analytics.selected || 0} />
+            <StatCard label="Total students" value={analytics.totalStudents} icon={Users} />
+            <StatCard label="Live jobs" value={analytics.totalJobs} icon={BriefcaseBusiness} />
+            <StatCard label="Applied" value={analytics.applied || 0} icon={CheckSquare} />
+            <StatCard label="Interview" value={analytics.interview || 0} icon={BarChart3} />
+            <StatCard label="Selected" value={analytics.selected || 0} icon={Building2} />
           </>
         )}
       </section>
@@ -106,33 +109,22 @@ const AdminDashboard = () => {
           {loading ? (
             <div className="space-y-3 p-6">{Array.from({ length: 5 }).map((_, index) => <Skeleton key={index} className="h-14" />)}</div>
           ) : (
-            <div className="overflow-x-auto">
-              <table className="min-w-full text-sm">
-                <thead className="bg-muted/60 text-left text-xs uppercase tracking-[0.1em] text-muted-foreground">
-                  <tr>
-                    <th className="px-6 py-3">Company</th>
-                    <th className="px-6 py-3">Role</th>
-                    <th className="px-6 py-3">Status</th>
-                    <th className="px-6 py-3">Deadline</th>
-                  </tr>
-                </thead>
-                <tbody>
-                  {jobs.map((job) => (
-                    <tr key={job._id} className="border-t border-border">
-                      <td className="px-6 py-3">
-                        <div>
-                          <p>{job.companyName}</p>
-                          <p className="text-xs text-muted-foreground">{job.companyId?.industry || job.companyDomain || 'Company profile pending'}</p>
-                        </div>
-                      </td>
-                      <td className="px-6 py-3">{job.role}</td>
-                      <td className="px-6 py-3"><Badge value={job.status || 'Live'} type="job" /></td>
-                      <td className="px-6 py-3">{new Date(job.deadline).toLocaleDateString('en-IN')}</td>
-                    </tr>
-                  ))}
-                </tbody>
-              </table>
-            </div>
+            <DataTable
+              columns={[
+                { key: 'company', header: 'Company', cell: (row) => (
+                  <div>
+                    <p className="font-semibold">{row.companyName}</p>
+                    <p className="text-xs text-muted-foreground">{row.companyId?.industry || row.companyDomain || 'Profile pending'}</p>
+                  </div>
+                )},
+                { key: 'role', header: 'Role', cell: (row) => row.role },
+                { key: 'status', header: 'Status', cell: (row) => <Badge value={row.status || 'Live'} type="job" dot={row.status === 'Live'} /> },
+                { key: 'deadline', header: 'Deadline', cell: (row) => new Date(row.deadline).toLocaleDateString('en-IN') },
+              ]}
+              rows={jobs}
+              rowKey={(row) => row._id}
+              density="comfortable"
+            />
           )}
         </section>
 
@@ -140,18 +132,22 @@ const AdminDashboard = () => {
       </section>
 
       <section className="grid gap-4 md:grid-cols-3">
-        <Link to="/admin/companies" className="surface p-6 hover:bg-muted/40">
-          <p className="font-display text-lg font-semibold">Company Profiles</p>
-          <p className="mt-2 text-sm text-muted-foreground">Manage verified domains, logos, and hiring metadata.</p>
-        </Link>
-        <Link to="/admin/jobs" className="surface p-6 hover:bg-muted/40">
-          <p className="font-display text-lg font-semibold">Bulk Job Operations</p>
-          <p className="mt-2 text-sm text-muted-foreground">Close, draft, or publish multiple jobs in one action.</p>
-        </Link>
-        <Link to="/admin/applications" className="surface p-6 hover:bg-muted/40">
-          <p className="font-display text-lg font-semibold">Pipeline with Stage Notes</p>
-          <p className="mt-2 text-sm text-muted-foreground">Track every status transition with timeline notes.</p>
-        </Link>
+        {[
+          { to: '/admin/companies', title: 'Company Profiles', desc: 'Manage verified domains, logos, and hiring metadata.', icon: Building2 },
+          { to: '/admin/jobs', title: 'Bulk Job Operations', desc: 'Close, draft, or publish multiple jobs in one action.', icon: BriefcaseBusiness },
+          { to: '/admin/applications', title: 'Pipeline with Stage Notes', desc: 'Track every status transition with timeline notes.', icon: BarChart3 },
+        ].map((item) => (
+          <motion.div key={item.to} whileHover={{ y: -4 }} transition={{ duration: 0.22, ease: 'easeInOut' }}>
+            <Link to={item.to} className="surface flex flex-col p-6 hover:shadow-card-hover">
+              <span className="mb-3 flex h-10 w-10 items-center justify-center rounded-xl bg-accent/10 text-accent">
+                <item.icon size={20} />
+              </span>
+              <p className="font-display text-lg font-semibold">{item.title}</p>
+              <p className="mt-2 flex-1 text-sm text-muted-foreground">{item.desc}</p>
+              <ArrowRight size={16} className="mt-4 text-muted-foreground" />
+            </Link>
+          </motion.div>
+        ))}
       </section>
     </div>
   );

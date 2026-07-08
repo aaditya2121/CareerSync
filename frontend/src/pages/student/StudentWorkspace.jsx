@@ -1,17 +1,18 @@
-﻿import { useEffect, useMemo, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import { useLocation, useNavigate } from 'react-router-dom';
-import { BellRing, Bookmark, FileText, Sparkles, Trash2, Upload } from 'lucide-react';
+import { BellRing, Bookmark, BriefcaseBusiness, FileText, GraduationCap, SendHorizontal, Sparkles, Trash2, Trophy, Upload } from 'lucide-react';
+import { motion } from 'framer-motion';
 import toast from 'react-hot-toast';
 import api from '../../services/api';
 import Button from '../../components/ui/Button';
 import Input from '../../components/ui/Input';
+import Select from '../../components/ui/Select';
 import Badge from '../../components/ui/Badge';
 import Modal from '../../components/ui/Modal';
 import EmptyState from '../../components/ui/EmptyState';
 import StatCard from '../../components/ui/StatCard';
 import Skeleton from '../../components/ui/Skeleton';
 import Timeline from '../../components/ui/Timeline';
-import ActivityFeed from '../../components/ui/ActivityFeed';
 import CompanyAvatar from '../../components/ui/CompanyAvatar';
 import { useAuth } from '../../context/AuthContext';
 
@@ -333,13 +334,13 @@ const StudentWorkspace = ({ defaultTab = 'overview' }) => {
   };
 
   const renderOverview = () => (
-    <div className="grid gap-6 xl:grid-cols-[1fr_340px]">
+    <div className="grid gap-6">
       <div className="space-y-6">
         <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
-          <StatCard label="Live openings" value={stats.openJobs} />
-          <StatCard label="Applications" value={stats.applied} />
-          <StatCard label="Interviews" value={stats.interviews} />
-          <StatCard label="Selected" value={stats.selected} />
+          <StatCard label="Live openings" value={stats.openJobs} icon={BriefcaseBusiness} />
+          <StatCard label="Applications" value={stats.applied} icon={SendHorizontal} />
+          <StatCard label="Interviews" value={stats.interviews} icon={GraduationCap} />
+          <StatCard label="Selected" value={stats.selected} icon={Trophy} />
         </div>
 
         <section className="surface p-6">
@@ -427,8 +428,6 @@ const StudentWorkspace = ({ defaultTab = 'overview' }) => {
           </section>
         ) : null}
       </div>
-
-      <ActivityFeed compact />
     </div>
   );
 
@@ -437,18 +436,12 @@ const StudentWorkspace = ({ defaultTab = 'overview' }) => {
       <section className="surface p-4 md:p-6">
         <div className="grid gap-4 md:grid-cols-3">
           <Input id="job-search" aria-label="Search jobs" placeholder="Search role, company, keyword" value={filters.query} onChange={(event) => setFilters((prev) => ({ ...prev, query: event.target.value }))} />
-          <label className="block">
-            <span className="mb-2 block text-sm font-semibold">Company</span>
-            <select value={filters.company} onChange={(event) => setFilters((prev) => ({ ...prev, company: event.target.value }))} className="h-11 w-full rounded-xl border border-border bg-background px-3 text-sm outline-none focus:border-accent">
-              {companies.map((company) => <option key={company} value={company}>{company}</option>)}
-            </select>
-          </label>
-          <label className="block">
-            <span className="mb-2 block text-sm font-semibold">Type</span>
-            <select value={filters.type} onChange={(event) => setFilters((prev) => ({ ...prev, type: event.target.value }))} className="h-11 w-full rounded-xl border border-border bg-background px-3 text-sm outline-none focus:border-accent">
-              {['All', 'Full-time', 'Internship', 'Part-time', 'Contract'].map((type) => <option key={type} value={type}>{type}</option>)}
-            </select>
-          </label>
+          <Select id="job-company" label="Company" value={filters.company} onChange={(event) => setFilters((prev) => ({ ...prev, company: event.target.value }))}>
+            {companies.map((company) => <option key={company} value={company}>{company}</option>)}
+          </Select>
+          <Select id="job-type" label="Type" value={filters.type} onChange={(event) => setFilters((prev) => ({ ...prev, type: event.target.value }))}>
+            {['All', 'Full-time', 'Internship', 'Part-time', 'Contract'].map((type) => <option key={type} value={type}>{type}</option>)}
+          </Select>
         </div>
         <div className="mt-3 flex items-center justify-between">
           <p className="text-xs text-muted-foreground">Showing {filteredJobs.length} opening(s)</p>
@@ -465,7 +458,7 @@ const StudentWorkspace = ({ defaultTab = 'overview' }) => {
             const bookmark = bookmarkState.items.find((item) => item.jobId === job._id);
 
             return (
-              <article key={job._id} className="surface p-5">
+              <motion.article key={job._id} className="surface p-5" whileHover={{ y: -4 }} transition={{ duration: 0.22, ease: 'easeInOut' }}>
                 <div className="flex items-start justify-between gap-3">
                   <div className="flex items-start gap-3">
                     <CompanyAvatar companyName={job.companyName} logoUrl={getLogo(job)} domain={getDomain(job)} size="lg" />
@@ -496,7 +489,7 @@ const StudentWorkspace = ({ defaultTab = 'overview' }) => {
                   {application ? <Button variant="secondary" className="flex-1" onClick={() => setSelectedApplication(application)}>Track Status</Button> : <Button className="flex-1" onClick={() => applyQuick(job._id)}>Quick Apply</Button>}
                   <Button variant="secondary" className="flex-1" onClick={() => setSelectedJob(job)}>Details</Button>
                 </div>
-              </article>
+              </motion.article>
             );
           })}
         </div>
@@ -507,12 +500,11 @@ const StudentWorkspace = ({ defaultTab = 'overview' }) => {
   const renderApplications = () => (
     <div className="space-y-6">
       <section className="surface p-4 md:p-6">
-        <label className="block max-w-xs">
-          <span className="mb-2 block text-sm font-semibold">Application stage</span>
-          <select value={filters.status} onChange={(event) => setFilters((prev) => ({ ...prev, status: event.target.value }))} className="h-11 w-full rounded-xl border border-border bg-background px-3 text-sm outline-none focus:border-accent">
+        <div className="max-w-xs">
+          <Select id="app-status" label="Application stage" value={filters.status} onChange={(event) => setFilters((prev) => ({ ...prev, status: event.target.value }))}>
             {['All', 'Applied', 'Shortlisted', 'Interview', 'Selected', 'Rejected'].map((status) => <option key={status} value={status}>{status}</option>)}
-          </select>
-        </label>
+          </Select>
+        </div>
       </section>
 
       {filteredApplications.length === 0 ? (
@@ -631,9 +623,7 @@ const StudentWorkspace = ({ defaultTab = 'overview' }) => {
         </div>
       </section>
 
-      <nav className="surface flex flex-wrap gap-2 p-2" aria-label="Student workspace tabs">
-        {tabConfig.map((tab) => <Button key={tab.id} variant={activeTab === tab.id ? 'primary' : 'ghost'} size="sm" onClick={() => navigateToTab(tab)}>{tab.label}</Button>)}
-      </nav>
+
 
       {loading ? (
         <div className="grid gap-4 md:grid-cols-2 xl:grid-cols-4">{Array.from({ length: 8 }).map((_, index) => <Skeleton key={index} className="h-28" />)}</div>

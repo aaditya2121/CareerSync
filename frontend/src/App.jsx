@@ -3,7 +3,7 @@ import { BrowserRouter, Navigate, Route, Routes } from 'react-router-dom';
 import { motion } from 'framer-motion';
 import { Toaster } from 'react-hot-toast';
 import { AuthProvider, useAuth } from './context/AuthContext';
-import { ThemeProvider } from './context/ThemeContext';
+import { ThemeProvider, useTheme } from './context/ThemeContext';
 import ProtectedRoute from './components/ProtectedRoute';
 import PublicLayout from './components/layout/PublicLayout';
 import StudentLayout from './components/layout/StudentLayout';
@@ -53,6 +53,26 @@ const HomeRedirect = () => {
   return <Navigate to={user.role === 'admin' ? '/admin' : '/dashboard'} replace />;
 };
 
+const ThemedToaster = () => {
+  const { theme } = useTheme();
+  const isDark = theme === 'dark';
+  return (
+    <Toaster
+      position="top-right"
+      toastOptions={{
+        style: {
+          borderRadius: '12px',
+          border: '1px solid ' + (isDark ? 'rgba(40,52,72,1)' : 'rgba(229,231,235,1)'),
+          background: isDark ? 'rgb(15, 20, 30)' : 'rgb(255, 255, 255)',
+          color: isDark ? '#f1f5f9' : '#111827',
+          fontSize: '14px',
+          boxShadow: isDark ? '0 4px 24px rgba(0,0,0,0.4)' : '0 4px 24px rgba(2,6,23,0.08)',
+        },
+      }}
+    />
+  );
+};
+
 const App = () => (
   <ThemeProvider>
     <AuthProvider>
@@ -96,18 +116,7 @@ const App = () => (
           </Routes>
         </Suspense>
 
-        <Toaster
-          position="top-right"
-          toastOptions={{
-            style: {
-              borderRadius: '12px',
-              border: '1px solid rgba(148, 163, 184, 0.25)',
-              background: 'rgb(15 23 42)',
-              color: '#f8fafc',
-              fontSize: '14px',
-            },
-          }}
-        />
+        <ThemedToaster />
       </BrowserRouter>
     </AuthProvider>
   </ThemeProvider>
