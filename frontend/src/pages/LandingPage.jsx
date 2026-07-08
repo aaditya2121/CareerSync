@@ -180,7 +180,7 @@ const LandingPage = () => {
         >
           <p className="mb-6 inline-flex items-center gap-2 rounded-full border border-border bg-card/85 px-4 py-2 text-xs font-semibold uppercase tracking-[0.16em] text-muted-foreground backdrop-blur">
             <Sparkles size={14} className="text-accent" />
-            AI-Powered Placement Platform
+            AI-Powered Placement Management Platform
           </p>
 
           <h1 className="text-balance font-display text-4xl font-semibold tracking-tight sm:text-5xl lg:text-6xl">

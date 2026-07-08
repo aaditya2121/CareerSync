@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from 'react';
 import { Bot, Send, Sparkles, Trash2, User, X } from 'lucide-react';
 import toast from 'react-hot-toast';
 import { motion, AnimatePresence } from 'framer-motion';
+import ReactMarkdown from 'react-markdown';
 import api from '../../services/api';
 import Button from './Button';
 
@@ -192,7 +193,24 @@ const AIRecommendationChat = () => {
                             : 'rounded-bl-md bg-muted/70 text-foreground')
                         }
                       >
-                        {msg.text}
+                        {!isUser ? (
+                          <ReactMarkdown
+                            components={{
+                              p: ({ node, ...props }) => <p className="mb-2 last:mb-0" {...props} />,
+                              ul: ({ node, ...props }) => <ul className="list-disc pl-4 mb-2 space-y-1.5" {...props} />,
+                              ol: ({ node, ...props }) => <ol className="list-decimal pl-4 mb-2 space-y-1.5" {...props} />,
+                              li: ({ node, ...props }) => <li className="pl-0.5" {...props} />,
+                              strong: ({ node, ...props }) => <strong className="font-semibold" {...props} />,
+                              h1: ({ node, ...props }) => <h1 className="font-bold text-base mb-2 mt-3 first:mt-0" {...props} />,
+                              h2: ({ node, ...props }) => <h2 className="font-bold text-[15px] mb-2 mt-3 first:mt-0" {...props} />,
+                              h3: ({ node, ...props }) => <h3 className="font-bold text-sm mb-2 mt-3 first:mt-0" {...props} />,
+                            }}
+                          >
+                            {msg.text}
+                          </ReactMarkdown>
+                        ) : (
+                          msg.text
+                        )}
                       </div>
                       {renderMatches(msg)}
                       {renderStatusItems(msg)}

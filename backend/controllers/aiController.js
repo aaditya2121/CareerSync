@@ -134,7 +134,7 @@ const getRecommendations = async (req, res) => {
         latestUpdateAt: new Date(item.latestUpdateAt).toLocaleString('en-IN'),
       }));
 
-      const prompt = `You are a career assistant.\n\nUser question: ${question}\n\nExplain these live application statuses clearly and concisely:\n${JSON.stringify(promptPayload, null, 2)}\n\nRules:\n- Be concise\n- Mention current stage per application\n- Suggest the next step for each stage\n- Do NOT invent applications`; 
+      const prompt = `You are a career assistant.\n\nUser question: ${question}\n\nExplain these live application statuses clearly and concisely:\n${JSON.stringify(promptPayload, null, 2)}\n\nRules:\n- Be concise\n- Mention current stage per application\n- Suggest the next step for each stage\n- Do NOT invent applications\n- If the user asks a general career, tech, or placement question, feel free to answer it generally.`; 
 
       let aiSummary = '';
       let usedAI = false;
@@ -216,7 +216,7 @@ const getRecommendations = async (req, res) => {
       deadline: new Date(job.deadline).toLocaleDateString('en-IN'),
     }));
 
-    const prompt = `You are a career assistant.\n\nUser question: ${question}\n\nExplain the following job matches to a student in a clear, concise, and helpful way.\n\nJob Matches:\n${JSON.stringify(promptPayload, null, 2)}\n\nRules:\n- Be concise\n- Be helpful\n- Suggest improvements\n- Do NOT hallucinate jobs\n- Mention only jobs listed above`;
+    const prompt = `You are a career assistant.\n\nUser question: ${question}\n\nIf the user is asking for job recommendations, explain the following job matches to them in a clear, concise, and helpful way.\n\nJob Matches:\n${JSON.stringify(promptPayload, null, 2)}\n\nRules:\n- Be concise\n- Be helpful\n- Suggest improvements\n- Do NOT hallucinate specific job openings not listed above\n- IMPORTANT: If the user asks a general question (e.g. tech, interview prep, resume advice, or general knowledge), ignore the job matches and provide a helpful general answer.`;
 
     let aiSummary = '';
     let usedAI = false;
